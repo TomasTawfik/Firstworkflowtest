@@ -1,0 +1,24 @@
+
+name: Scheduled Check
+
+on:
+  schedule:
+    - cron: '0 9 * * 1-5'
+      timezone: 'Africa/Cairo'
+
+jobs:
+  scheduled-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display current date
+        run: date
+
+      - name: Display scheduled execution message
+        run: echo "Scheduled workflow executed successfully!"
+
+      - name: Display workflow information
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Workflow: $GITHUB_WORKFLOW"
+          echo "Branch: $GITHUB_REF_NAME"
